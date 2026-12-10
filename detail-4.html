@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>황소자리 (Taurus) - 나의 탄생별</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- 공통 스타일 (메인 테마 + 상세 페이지 통합 CSS) -->
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/detail.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 우주 배경 및 별가루 낙하 캔버스 -->
+  <div class="space-bg"></div>
+  <canvas id="stardust-canvas"></canvas>
+
+  <!-- 상단 네비게이션 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand-title fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-stars text-warning"></i> My Natal Star
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html#hero">홈</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#birth-input-section">내 별자리 찾기</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#zodiac-list-section">12별자리 목록</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 상세 페이지 상단 프로필 헤더 -->
+  <header class="detail-hero">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="glass-card p-4 p-md-5 text-center">
+            <span class="badge rounded-pill bg-info bg-opacity-25 text-info border border-info px-3 py-2 mb-3">
+              ZODIAC 04 · TAURUS
+            </span>
+
+            <div class="detail-symbol-wrap has-image mb-3"><img src="images/황소자리.png" alt="황소자리 별자리 이미지" class="detail-symbol-img"></div>
+
+            <h1 class="display-5 fw-bold mb-1">황소자리</h1>
+            <p class="hero-eng mb-3">TAURUS</p>
+            <p class="lead text-light opacity-75 mx-auto mb-4" style="max-width: 580px;">
+              “나는 가진다 (I Have)” — 흔들리지 않는 단단함과 오감의 미학으로 일상을 풍요롭게 가꾸는 수호자
+            </p>
+
+            <!-- 기본 프로필 4항목 (날짜 · 수호성 · 원소 · 탄생석) -->
+            <div class="row g-3 text-center mt-2">
+              <div class="col-6 col-md-3">
+                <div class="profile-chip">
+                  <div class="small text-secondary mb-1"><i class="bi bi-calendar3 text-info me-1"></i>탄생 기간</div>
+                  <div class="fw-bold">4월 20일 ~ 5월 20일</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="profile-chip">
+                  <div class="small text-secondary mb-1"><i class="bi bi-globe2 text-warning me-1"></i>수호성</div>
+                  <div class="fw-bold">금성 (Venus)</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="profile-chip">
+                  <div class="small text-secondary mb-1"><i class="bi bi-wind text-info me-1"></i>수호 원소</div>
+                  <div class="fw-bold">땅 (Earth)</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="profile-chip">
+                  <div class="small text-secondary mb-1"><i class="bi bi-gem text-warning me-1"></i>행운의 보석</div>
+                  <div class="fw-bold">에메랄드 (Emerald)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row justify-content-center g-4">
+
+      <div class="col-lg-9">
+        <!-- 별자리 신화 및 유래 -->
+        <section class="glass-card p-4 p-md-5 mb-4">
+          <h2 class="section-heading">
+            <i class="bi bi-book-half"></i> 황소자리의 신화와 유래
+          </h2>
+          <p class="story-text mb-3">
+            그리스 신화에서 황소자리는 제우스가 페니키아의 공주 <strong>에우로페(Europa)</strong>에게 다가가기 위해 눈부신 흰 황소로 변신한 신화와 연결됩니다.
+          </p>
+          <p class="story-text mb-0">
+            온순하고 믿음직한 흰 황소의 등에 오른 에우로페와 함께 바다를 건넌 이야기는 밤하늘의 황소자리로 남았으며, 대지의 풍요와 안정감을 상징합니다.
+          </p>
+        </section>
+
+        <!-- 주요 성격 및 특징 -->
+        <section class="glass-card p-4 p-md-5 mb-4">
+          <h2 class="section-heading">
+            <i class="bi bi-stars"></i> 주요 성격 및 매력 포인트
+          </h2>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="trait-badge">#흔들리지_않는_성실함</span>
+            <span class="trait-badge">#섬세한_미적감각</span>
+            <span class="trait-badge">#든든한_신뢰</span>
+            <span class="trait-badge">#현실적_안정감</span>
+            <span class="trait-badge">#오감_충족</span>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="profile-chip p-4">
+                <h3 class="h6 fw-bold text-info mb-2">
+                  <i class="bi bi-sparkles me-1"></i> 끝까지 밀고 나가는 묵직한 저력
+                </h3>
+                <p class="small story-text mb-0">
+                  한 번 정한 방향을 쉽게 흔들리지 않고 꾸준히 이어가는 지구력이 강점입니다. 주변 사람들이 믿고 기댈 수 있는 현실적인 버팀목이 됩니다.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="profile-chip p-4">
+                <h3 class="h6 fw-bold text-warning mb-2">
+                  <i class="bi bi-heart me-1"></i> 좋은 것을 알아보는 감각과 품격
+                </h3>
+                <p class="small story-text mb-0">
+                  수호성 금성의 영향으로 색감, 향기, 음악, 맛 등 감각적인 디테일을 소중히 여깁니다. 편안하고 조화로운 공간을 만드는 데 능숙합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 별자리 궁합 및 행운 키워드 -->
+        <section class="glass-card p-4 p-md-5 mb-4">
+          <h2 class="section-heading">
+            <i class="bi bi-compass"></i> 별자리 궁합 &amp; 행운 가이드
+          </h2>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="profile-chip">
+                <div class="small text-info fw-semibold mb-1">환상의 궁합</div>
+                <div class="fw-bold mb-1">처녀자리 · 염소자리</div>
+                <p class="small text-secondary mb-0">현실 감각과 신뢰를 바탕으로 오래도록 안정적인 관계를 이루는 땅 원소 궁합</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="profile-chip">
+                <div class="small text-warning fw-semibold mb-1">행운의 컬러</div>
+                <div class="fw-bold mb-1">포레스트 그린 · 웜 베이지</div>
+                <p class="small text-secondary mb-0">심신의 균형을 잡아 주고 편안한 안정을 선사하는 색</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="profile-chip">
+                <div class="small text-info fw-semibold mb-1">어울리는 장소</div>
+                <div class="fw-bold mb-1">식물원 · 조용한 정원</div>
+                <p class="small text-secondary mb-0">초록빛 자연과 향기로운 공기 속에서 마음이 차분해집니다</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 이전 / 다음 별자리 및 메인 복귀 네비게이션 -->
+        <section class="glass-card p-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <a href="detail-3.html" class="btn btn-outline-light rounded-pill px-4">
+              <i class="bi bi-arrow-left me-1"></i> 이전: 양자리
+            </a>
+
+            <a href="index.html" class="btn btn-gold rounded-pill px-4">
+              <i class="bi bi-house-door me-1"></i> 메인으로 돌아가기
+            </a>
+
+            <a href="detail-5.html" class="btn btn-star rounded-pill px-4">
+              다음: 쌍둥이자리 <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+
+          <hr class="border-secondary border-opacity-25 my-4">
+
+          <!-- 12별자리 빠른 이동 바 -->
+          <div class="text-center">
+            <p class="small text-secondary mb-3">다른 탄생 별자리 바로 보기</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="detail-1.html" class="zodiac-nav-pill">♒ 물병자리</a>
+              <a href="detail-2.html" class="zodiac-nav-pill">♓ 물고기자리</a>
+              <a href="detail-3.html" class="zodiac-nav-pill">♈ 양자리</a>
+              <a href="detail-4.html" class="zodiac-nav-pill active">♉ 황소자리</a>
+              <a href="detail-5.html" class="zodiac-nav-pill">♊ 쌍둥이자리</a>
+              <a href="detail-6.html" class="zodiac-nav-pill">♋ 게자리</a>
+              <a href="detail-7.html" class="zodiac-nav-pill">♌ 사자자리</a>
+              <a href="detail-8.html" class="zodiac-nav-pill">♍ 처녀자리</a>
+              <a href="detail-9.html" class="zodiac-nav-pill">♎ 천칭자리</a>
+              <a href="detail-10.html" class="zodiac-nav-pill">♏ 전갈자리</a>
+              <a href="detail-11.html" class="zodiac-nav-pill">♐ 사수자리</a>
+              <a href="detail-12.html" class="zodiac-nav-pill">♑ 염소자리</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="py-4 text-center text-secondary small border-top border-secondary border-opacity-25">
+    <div class="container">
+      <p class="mb-1">나의 탄생별 (My Natal Star) · 웹저기 기말 프로젝트</p>
+      <p class="mb-0">소프트웨어융합학과 2024111512 원종아</p>
+    </div>
+  </footer>
+
+   <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/stardust.js"></script>
+</body>
+</html>
