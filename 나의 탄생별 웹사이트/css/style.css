@@ -1,0 +1,241 @@
+/* =========================================
+   나의 탄생별 (My Natal Star) - 공통 및 메인 스타일
+   ========================================= */
+
+:root {
+  --space-dark: #070913;
+  --card-bg: rgba(18, 24, 48, 0.72);
+  --accent-gold: #ffd166;
+  --accent-blue: #4cc9f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: var(--space-dark);
+  color: #f8f9fa;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* 고정 우주 배경 이미지 */
+.space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(25, 45, 95, 0.45), rgba(7, 9, 19, 0.92)),
+    url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+/* 별가루 낙하 캔버스 */
+#stardust-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 네비게이션 바 */
+.navbar {
+  background: rgba(7, 9, 19, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-title {
+  font-family: 'Cinzel', 'Noto Sans KR', serif;
+  letter-spacing: 1px;
+}
+
+/* 1. 히어로 섹션 (100vh 풀스크린) */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 0 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 700;
+  text-shadow: 0 0 25px rgba(76, 201, 240, 0.6);
+}
+
+.hero-eng {
+  font-family: 'Cinzel', serif;
+  color: var(--accent-gold);
+  letter-spacing: 4px;
+  font-size: 1.1rem;
+}
+
+/* 하단 스크롤 유도 화살표 애니메이션 */
+.scroll-indicator {
+  position: absolute;
+  bottom: 35px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  animation: floatBounce 2s infinite ease-in-out;
+  transition: color 0.3s;
+}
+
+.scroll-indicator:hover {
+  color: var(--accent-gold);
+}
+
+@keyframes floatBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* 글래스모피즘 카드 공통 스타일 */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* 커스텀 입력 폼 스타일 */
+.form-control-space {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  color-scheme: dark;
+}
+
+.form-control-space:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 15px rgba(76, 201, 240, 0.35);
+  color: #fff;
+}
+
+/* 결과 카드 회전 등장 애니메이션 */
+@keyframes starCardReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-75deg) scale(0.85) translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
+.result-card-animate {
+  animation: starCardReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 별자리 카드 호버링 효과 */
+.zodiac-card {
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+  cursor: pointer;
+}
+
+.zodiac-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--accent-gold);
+  box-shadow: 0 15px 35px rgba(255, 209, 102, 0.22), 0 0 20px rgba(76, 201, 240, 0.25);
+}
+
+.zodiac-symbol-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(76, 201, 240, 0.25), rgba(18, 24, 48, 0.8));
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 2.2rem;
+  color: var(--accent-gold);
+  margin: 0 auto;
+  transition: transform 0.5s ease;
+}
+
+.zodiac-symbol-circle img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;  /* 외부/기본 이미지 크기 제한 해제 및 원 크기에 맞춤 */
+  max-height: 100%;
+  object-fit: cover; /* 비율 유지하며 원 안에 꽉 채움 */
+  border-radius: 50%;
+  display: block;
+}
+
+.zodiac-card:hover .zodiac-symbol-circle {
+  transform: rotate(15deg) scale(1.08);
+}
+
+.btn-star {
+  background: linear-gradient(135deg, #4cc9f0, #4361ee);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-star:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(76, 201, 240, 0.6);
+  color: #fff;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #ffd166, #f4a261);
+  border: none;
+  color: #111;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.6);
+  color: #111;
+}
+
+/* 하단 12별자리 그리드 - 물병자리 카드 배경 이미지 적용 */
+.zodiac-card-has-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b1024;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.zodiac-card-has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 10, 23, 0.72) 0%,
+    rgba(10, 15, 34, 0.84) 60%,
+    rgba(7, 10, 23, 0.92) 100%
+  );
+  z-index: 0;
+  transition: opacity 0.35s ease;
+}
+
+.zodiac-card-has-bg:hover::before {
+  opacity: 0.88;
+}
+
+.zodiac-card-has-bg > * {
+  position: relative;
+  z-index: 1;
+}
